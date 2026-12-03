@@ -1,4 +1,4 @@
-class Booking{
+class Booking {
   final int? id;
   final int bookingNumber;
   final String summary;
