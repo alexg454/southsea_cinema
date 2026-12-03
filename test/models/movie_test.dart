@@ -5,7 +5,7 @@ void main() {
   group('Movie model tests', () {
     test('Creates a Movie model instance with given parameters - whole price',
         () {
-      const movie = Movie(
+      const Movie movie = Movie(
           id: 'spiderman_itsv',
           name: 'Spider-man: Into the Spider Verse',
           ageRating: 'PG',
@@ -25,7 +25,7 @@ void main() {
     test(
         'Creates a Movie model instance with given parameters - price with pence',
         () {
-      const movie = Movie(
+      const Movie movie = Movie(
           id: 'spiderman_itsv',
           name: 'Spider-man: Into the Spider Verse',
           ageRating: 'PG',
