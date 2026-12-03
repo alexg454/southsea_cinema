@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:southsea_cinema/constants.dart';
 import 'package:southsea_cinema/models/basket_item.dart';
 import 'package:southsea_cinema/repositories/basket_repository.dart';
+import 'package:southsea_cinema/widgets/nav_drawer.dart';
 import 'package:southsea_cinema/widgets/primary_button.dart';
 
 class BasketScreen extends StatefulWidget {
@@ -182,6 +183,7 @@ class _BasketScreenState extends State<BasketScreen> {
       appBar: AppBar(
         title: const Text(appTitle, style: cinemaHeaderStyle),
       ),
+      drawer: const NavDrawer(),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(16.0),
         child: content,
