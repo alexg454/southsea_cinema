@@ -72,9 +72,9 @@ class CinemaDatabase {
     });
   }
 
-  Future<int> insertOrder(Booking order) async {
+  Future<int> insertBooking(Booking booking) async {
     final Database db = await database;
-    final int id = await db.insert('bookings', order.toMap());
+    final int id = await db.insert('bookings', booking.toMap());
     return id;
   }
 
@@ -82,7 +82,7 @@ class CinemaDatabase {
     final Database db = await database;
     final List<Map<String, Object?>> records = await db.query(
       'bookings',
-      orderBy: 'order_number DESC',
+      orderBy: 'booking_number DESC',
     );
 
     final List<Booking> bookings = [];
@@ -92,10 +92,10 @@ class CinemaDatabase {
     return bookings;
   }
 
-  Future<int> getNextOrderNumber() async {
+  Future<int> getNextBookingNumber() async {
     final Database db = await database;
     final List<Map<String, Object?>> records = await db.rawQuery(
-      'SELECT MAX(order_number) as max_num FROM bookings',
+      'SELECT MAX(booking_number) as max_num FROM bookings',
     );
 
     if (records.isEmpty) {
