@@ -181,6 +181,7 @@ class _BasketScreenState extends State<BasketScreen> {
 
   Widget _buildBookingCard(Booking booking) {
     return Card(
+      color: cinemaSurface,
       margin: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
       child: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -202,7 +203,7 @@ class _BasketScreenState extends State<BasketScreen> {
             const SizedBox(height: 4),
             Text(
               booking.date,
-              style: const TextStyle(fontSize: 12, color: Colors.black54),
+              style: const TextStyle(fontSize: 12, color: cinemaFontMuted),
             ),
           ],
         ),
