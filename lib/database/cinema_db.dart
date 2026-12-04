@@ -38,7 +38,7 @@ class CinemaDatabase {
     await db.execute('''
       CREATE TABLE IF NOT EXISTS bookings (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
-        order_number INTEGER NOT NULL,
+        booking_number INTEGER NOT NULL,
         summary TEXT NOT NULL,
         total REAL NOT NULL,
         date TEXT NOT NULL
