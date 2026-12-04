@@ -247,7 +247,7 @@ class _BasketScreenState extends State<BasketScreen> {
         return;
       }
       setState(() {
-        _confirmationMessage = 'Booking $bookingNumber saved';
+        _confirmationMessage = 'Booking #$bookingNumber saved';
       });
     } catch (error) {
       if (!mounted) {
