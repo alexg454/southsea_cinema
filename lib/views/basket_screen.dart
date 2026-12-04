@@ -18,6 +18,15 @@ class BasketScreen extends StatefulWidget {
 
 class _BasketScreenState extends State<BasketScreen> {
   String _confirmationMessage = '';
+  String _errorMessage = '';
+  List<Booking> _pastBookings = [];
+  bool _loading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadBookings();
+  }
 
   Widget _buildEmptyState() {
     return const Center(
@@ -153,6 +162,54 @@ class _BasketScreenState extends State<BasketScreen> {
     );
   }
 
+  Future<void> _loadBookings() async {
+    try {
+      final List<Booking> bookings =
+        await CinemaDatabase.instance.getAllBookings();
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _pastBookings = bookings;
+        _loading = false;
+      });
+    } catch (error) {
+      _errorMessage = 'Could not load orders: $error';
+      _loading = false;
+    }
+  }
+
+  Widget _buildBookingCard(Booking booking) {
+    return Card(
+      margin: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Booking #${booking.bookingNumber}',
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+                Text('£${booking.total.toStringAsFixed(2)}'),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(booking.summary),
+            const SizedBox(height: 4),
+            Text(
+              booking.date,
+              style: const TextStyle(fontSize: 12, color: Colors.black54),
+            ),
+          ],
+        ),
+      )
+    );
+  }
+
   String _buildSummary(List<BasketItem> items) {
     final List<String> parts = [];
     for (final BasketItem item in items) {
@@ -207,6 +264,7 @@ class _BasketScreenState extends State<BasketScreen> {
     final BasketRepository basket = BasketRepository.instance;
     final List<BasketItem> items = basket.getItems();
     final Widget content;
+    final Widget pastBookings;
 
     if (items.isEmpty) {
       if (_confirmationMessage.isNotEmpty) {
@@ -228,15 +286,44 @@ class _BasketScreenState extends State<BasketScreen> {
       content = _buildBasketList(basket, items);
     }
 
+    if (_loading) {
+      pastBookings = const Center(child: CircularProgressIndicator());
+    } else if (_errorMessage.isNotEmpty) {
+      pastBookings = Center(child: Text(_errorMessage));
+    } else if (_pastBookings.isEmpty) {
+      pastBookings = const Center(
+        child: Padding(
+          padding: EdgeInsets.symmetric(vertical: 32.0),
+          child: Text(
+            'No bookings yet',
+            style: TextStyle(fontSize: 16, color: Colors.grey),
+          ),
+        ),
+      );
+    } else {
+      pastBookings = ListView.builder(
+        itemCount: _pastBookings.length,
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        itemBuilder: (BuildContext context, int index) {
+          return _buildBookingCard(_pastBookings[index]);
+        },
+      );
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: const Text(appTitle, style: cinemaHeaderStyle),
       ),
       drawer: const NavDrawer(),
       body: SingleChildScrollView(
-        padding: EdgeInsets.all(16.0),
-        child: content,
-      ),
+        child: Column(
+          children: [
+            content,
+            pastBookings
+          ],
+        ),
+      )
     );
   }
 }
