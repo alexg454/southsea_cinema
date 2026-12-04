@@ -3,14 +3,31 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:southsea_cinema/main.dart';
 import 'package:southsea_cinema/constants.dart';
+import 'package:southsea_cinema/views/basket_screen.dart';
 import 'package:southsea_cinema/views/home_view.dart';
 import 'package:southsea_cinema/views/movie_listing.dart';
 import 'package:southsea_cinema/repositories/basket_repository.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+import 'package:southsea_cinema/database/cinema_db.dart';
 
 void main() {
-  setUp(() {
+  setUp(() async {
     BasketRepository.instance.clear();
     rootBundle.clear();
+
+    sqfliteFfiInit();
+    final Database database = await databaseFactoryFfiNoIsolate.openDatabase(
+      inMemoryDatabasePath,
+      options: OpenDatabaseOptions(
+        version: 1,
+        onCreate: CinemaDatabase.instance.createTables,
+      ),
+    );
+    CinemaDatabase.instance.setDatabase(database);
+  });
+
+  tearDown(() async {
+    await CinemaDatabase.instance.close();
   });
 
   group('SouthseaCinemaApp widget tests', () {
@@ -183,6 +200,9 @@ void main() {
           find.text('1 x Spider-Man: Into the Spider Verse'), findsOneWidget);
       expect(find.text('1 x Tenet'), findsOneWidget);
 
+      await tester.dragUntilVisible(find.byIcon(Icons.delete_outline).last,
+          find.byType(BasketScreen), Offset(0, -100));
+      await tester.pumpAndSettle();
       await tester.tap(find.byIcon(Icons.delete_outline).last);
       await tester.pump();
 
