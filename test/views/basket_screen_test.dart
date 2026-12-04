@@ -9,13 +9,12 @@ import 'package:southsea_cinema/models/booking.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 const Movie testMovie = Movie(
-	id: 'test',
-	name: 'Test Movie',
-	ageRating: 'PG',
-	description: 'Test description',
-	price: 5.0,
-	imagePath: 'assets/images/spider-man_itsv.jpg'
-);
+    id: 'test',
+    name: 'Test Movie',
+    ageRating: 'PG',
+    description: 'Test description',
+    price: 5.0,
+    imagePath: 'assets/images/spider-man_itsv.jpg');
 
 void main() {
   setUp(() async {
@@ -45,11 +44,9 @@ void main() {
     expect(find.text('Checkout'), findsNothing);
   });
 
-  testWidgets('BasketScreen renders items and removes item when delete clicked', (WidgetTester tester) async {
-    const BasketItem item = BasketItem(
-      movie: testMovie, 
-      quantity: 2
-    );
+  testWidgets('BasketScreen renders items and removes item when delete clicked',
+      (WidgetTester tester) async {
+    const BasketItem item = BasketItem(movie: testMovie, quantity: 2);
     BasketRepository.instance.addItem(item);
 
     await tester.pumpWidget(const MaterialApp(home: BasketScreen()));
@@ -68,9 +65,8 @@ void main() {
   testWidgets('Checkout saves the booking and clears the basket', (
     WidgetTester tester,
   ) async {
-    BasketRepository.instance.addItem(
-      const BasketItem(movie: testMovie, quantity: 3)
-    );
+    BasketRepository.instance
+        .addItem(const BasketItem(movie: testMovie, quantity: 3));
     await tester.pumpWidget(const MaterialApp(home: BasketScreen()));
     await tester.pumpAndSettle();
 

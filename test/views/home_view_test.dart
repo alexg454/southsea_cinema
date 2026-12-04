@@ -12,34 +12,29 @@ import 'package:shared_preferences_platform_interface/shared_preferences_async_p
 void main() {
   setUp(() {
     SharedPreferencesAsyncPlatform.instance =
-      InMemorySharedPreferencesAsync.empty();
+        InMemorySharedPreferencesAsync.empty();
   });
   testWidgets('MenuScreen shows the sandwich list and NavDrawer', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(
-      const MaterialApp(home: HomeView())
-    );
+    await tester.pumpWidget(const MaterialApp(home: HomeView()));
     await tester.pumpAndSettle();
-    
+
     expect(find.byType(MovieCard), findsWidgets);
     expect(find.byTooltip('Open navigation menu'), findsOneWidget);
   });
 
-  testWidgets('Tapping the NavDrawer allows navigation to the basket', (WidgetTester tester) async {
+  testWidgets('Tapping the NavDrawer allows navigation to the basket',
+      (WidgetTester tester) async {
     await tester.pumpWidget(
-      MaterialApp(
-        initialRoute: '/',
-        routes: <String, WidgetBuilder>{
-          '/': (BuildContext context) {
-            return const HomeView();
-          },
-          '/basket': (BuildContext context) {
-            return const BasketScreen();
-          }
-        }
-      )
-    );
+        MaterialApp(initialRoute: '/', routes: <String, WidgetBuilder>{
+      '/': (BuildContext context) {
+        return const HomeView();
+      },
+      '/basket': (BuildContext context) {
+        return const BasketScreen();
+      }
+    }));
     await tester.pumpAndSettle();
 
     await tester.tap(find.byTooltip('Open navigation menu'));
@@ -47,7 +42,8 @@ void main() {
 
     expect(find.text('My Basket'), findsOneWidget);
 
-    await tester.dragUntilVisible(find.text('My Basket'), find.byType(HomeView), Offset(0, 50));
+    await tester.dragUntilVisible(
+        find.text('My Basket'), find.byType(HomeView), Offset(0, 50));
     await tester.pumpAndSettle();
     await tester.tap(find.text('My Basket'));
     await tester.pumpAndSettle();
@@ -55,20 +51,17 @@ void main() {
     expect(find.byType(BasketScreen), findsOneWidget);
   });
 
-  testWidgets('Tapping the NavDrawer allows navigation to the settings screen', (WidgetTester tester) async {
+  testWidgets('Tapping the NavDrawer allows navigation to the settings screen',
+      (WidgetTester tester) async {
     await tester.pumpWidget(
-      MaterialApp(
-        initialRoute: '/',
-        routes: <String, WidgetBuilder>{
-          '/': (BuildContext context) {
-            return const HomeView();
-          },
-          '/settings': (BuildContext context) {
-            return const SettingsScreen();
-          }
-        }
-      )
-    );
+        MaterialApp(initialRoute: '/', routes: <String, WidgetBuilder>{
+      '/': (BuildContext context) {
+        return const HomeView();
+      },
+      '/settings': (BuildContext context) {
+        return const SettingsScreen();
+      }
+    }));
     await tester.pumpAndSettle();
 
     await tester.tap(find.byTooltip('Open navigation menu'));
@@ -76,7 +69,8 @@ void main() {
 
     expect(find.text('My Settings'), findsOneWidget);
 
-    await tester.dragUntilVisible(find.text('My Settings'), find.byType(HomeView), Offset(0, 50));
+    await tester.dragUntilVisible(
+        find.text('My Settings'), find.byType(HomeView), Offset(0, 50));
     await tester.pumpAndSettle();
     await tester.tap(find.text('My Settings'));
     await tester.pumpAndSettle();
@@ -84,10 +78,9 @@ void main() {
     expect(find.byType(SettingsScreen), findsOneWidget);
   });
 
-  testWidgets('Tapping BOOK NOW allows navigation to a movie listing', (WidgetTester tester) async {
-    await tester.pumpWidget(
-      const MaterialApp(home: HomeView())
-    );
+  testWidgets('Tapping BOOK NOW allows navigation to a movie listing',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const MaterialApp(home: HomeView()));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('BOOK NOW').first);

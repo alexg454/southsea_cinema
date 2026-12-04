@@ -165,7 +165,7 @@ class _BasketScreenState extends State<BasketScreen> {
   Future<void> _loadBookings() async {
     try {
       final List<Booking> bookings =
-        await CinemaDatabase.instance.getAllBookings();
+          await CinemaDatabase.instance.getAllBookings();
       if (!mounted) {
         return;
       }
@@ -181,34 +181,33 @@ class _BasketScreenState extends State<BasketScreen> {
 
   Widget _buildBookingCard(Booking booking) {
     return Card(
-      color: cinemaSurface,
-      margin: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Booking #${booking.bookingNumber}',
-                  style: const TextStyle(fontWeight: FontWeight.bold),
-                ),
-                Text('£${booking.total.toStringAsFixed(2)}'),
-              ],
-            ),
-            const SizedBox(height: 4),
-            Text(booking.summary),
-            const SizedBox(height: 4),
-            Text(
-              booking.date,
-              style: const TextStyle(fontSize: 12, color: cinemaFontMuted),
-            ),
-          ],
-        ),
-      )
-    );
+        color: cinemaSurface,
+        margin: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Booking #${booking.bookingNumber}',
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  Text('£${booking.total.toStringAsFixed(2)}'),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Text(booking.summary),
+              const SizedBox(height: 4),
+              Text(
+                booking.date,
+                style: const TextStyle(fontSize: 12, color: cinemaFontMuted),
+              ),
+            ],
+          ),
+        ));
   }
 
   String _buildSummary(List<BasketItem> items) {
@@ -227,7 +226,8 @@ class _BasketScreenState extends State<BasketScreen> {
     return '$day/$month/${now.year} $hour:$minute';
   }
 
-  Future<void> _checkout(BasketRepository basket, List<BasketItem> items) async {
+  Future<void> _checkout(
+      BasketRepository basket, List<BasketItem> items) async {
     final String summary = _buildSummary(items);
     final double total = basket.getTotalDue();
     final String date = _formatDate(DateTime.now());
@@ -313,18 +313,14 @@ class _BasketScreenState extends State<BasketScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text(appTitle, style: cinemaHeaderStyle),
-      ),
-      drawer: const NavDrawer(),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            content,
-            pastBookings
-          ],
+        appBar: AppBar(
+          title: const Text(appTitle, style: cinemaHeaderStyle),
         ),
-      )
-    );
+        drawer: const NavDrawer(),
+        body: SingleChildScrollView(
+          child: Column(
+            children: [content, pastBookings],
+          ),
+        ));
   }
 }

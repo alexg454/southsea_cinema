@@ -54,7 +54,6 @@ class CinemaDatabase {
       'summary': '2 x Tenet',
       'total': 11.98,
       'date': '18/04/2026 12:45',
-      
     });
 
     await db.insert('bookings', <String, Object?>{
