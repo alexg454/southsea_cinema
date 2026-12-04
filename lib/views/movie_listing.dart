@@ -21,13 +21,14 @@ class MovieListing extends StatefulWidget {
 }
 
 class _MovieListing extends State<MovieListing> {
-  double _totalPrice = 7.50;
+  double _totalPrice = 0.0;
   int _quantity = 1;
   bool _addedToBasket = false;
   String _confirmText = '';
 
   @override
   Widget build(BuildContext context) {
+    _totalPrice = widget.movie.price;
     return Scaffold(
         appBar: AppBar(
           title: const Text(appTitle, style: cinemaHeaderStyle),
@@ -102,7 +103,7 @@ class _MovieListing extends State<MovieListing> {
                           onSelected: (int? value) {
                             if (value != null) {
                               setState(() {
-                                _totalPrice = value * 7.50;
+                                _totalPrice = value * widget.movie.price;
                                 _quantity = value;
                               });
                             }
