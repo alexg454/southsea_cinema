@@ -36,7 +36,7 @@ class CinemaDatabase {
 
   Future<void> createTables(Database db, int version) async {
     await db.execute('''
-      CREATE TABLE IF NOT EXISTS orders (
+      CREATE TABLE IF NOT EXISTS bookings (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         order_number INTEGER NOT NULL,
         summary TEXT NOT NULL,
@@ -49,7 +49,7 @@ class CinemaDatabase {
   Future<void> _createDB(Database db, int version) async {
     await createTables(db, version);
 
-    await db.insert('orders', <String, Object?>{
+    await db.insert('bookings', <String, Object?>{
       'booking_number': 1003,
       'summary': '2 x Tenet',
       'total': 11.98,
@@ -57,14 +57,14 @@ class CinemaDatabase {
       
     });
 
-    await db.insert('orders', <String, Object?>{
+    await db.insert('bookings', <String, Object?>{
       'booking_number': 1002,
       'summary': '1 x Spider-Man: Into the Spider Verse',
       'total': 5.99,
       'date': '02/03/2026 18:10',
     });
 
-    await db.insert('orders', <String, Object?>{
+    await db.insert('bookings', <String, Object?>{
       'booking_number': 1001,
       'summary': '1 x Tenet',
       'total': 5.99,
@@ -74,28 +74,28 @@ class CinemaDatabase {
 
   Future<int> insertOrder(Booking order) async {
     final Database db = await database;
-    final int id = await db.insert('orders', order.toMap());
+    final int id = await db.insert('bookings', order.toMap());
     return id;
   }
 
-  Future<List<Booking>> getAllOrders() async {
+  Future<List<Booking>> getAllBookings() async {
     final Database db = await database;
     final List<Map<String, Object?>> records = await db.query(
-      'orders',
+      'bookings',
       orderBy: 'order_number DESC',
     );
 
-    final List<Booking> orders = [];
+    final List<Booking> bookings = [];
     for (final Map<String, Object?> row in records) {
-      orders.add(Booking.fromMap(row));
+      bookings.add(Booking.fromMap(row));
     }
-    return orders;
+    return bookings;
   }
 
   Future<int> getNextOrderNumber() async {
     final Database db = await database;
     final List<Map<String, Object?>> records = await db.rawQuery(
-      'SELECT MAX(order_number) as max_num FROM orders',
+      'SELECT MAX(order_number) as max_num FROM bookings',
     );
 
     if (records.isEmpty) {
